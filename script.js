@@ -9,6 +9,8 @@ const loadCategories = () => {
 const crossLoad = (element) => {
     const cardHistory = document.getElementById("card-history");
     cardHistory.innerHTML = ""; 
+    const totalBtn = document.getElementById("total");
+     let total = 0;
 
     element.forEach((card, index) => {
         const div = document.createElement("div");
@@ -31,7 +33,9 @@ const crossLoad = (element) => {
         });
 
         cardHistory.appendChild(div);
+        total += parseInt(card.price);
     });
+    totalBtn.innerText = total;
 };
 
 

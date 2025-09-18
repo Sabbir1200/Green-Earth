@@ -6,6 +6,18 @@ const loadCategories = () => {
         .then(data => displayCategories(data.categories));
 }
 
+const manageSpinner = (status) =>{
+  
+    if(status === true){
+        document.getElementById("spinner").classList.remove("hidden");
+        document.getElementById("card-container").classList.add("hidden");
+    }
+    else{
+         document.getElementById("card-container").classList.remove("hidden");
+        document.getElementById("spinner").classList.add("hidden");
+    }
+}
+
 const crossLoad = (element) => {
     const cardHistory = document.getElementById("card-history");
     cardHistory.innerHTML = ""; 
@@ -47,6 +59,7 @@ const addCart = (cards) => {
 };
 
 const loadPlants = () => {
+    manageSpinner(true);
     fetch("https://openapi.programming-hero.com/api/plants")
         .then(res => res.json())
         .then(data => {
@@ -67,6 +80,7 @@ const removeActive = () => {
 }
 
 const loadLevelTree = (id) => {
+     manageSpinner(true);
     fetch(`https://openapi.programming-hero.com/api/category/${id}`)
         .then(res => res.json())
         .then(data => {
@@ -85,6 +99,7 @@ const loadTreeDetail = async(id)=>{
     displayTreeDetails(details.plants)
 }
 const displayTreeDetails = (tree) =>{
+    
     console.log(tree);
     const detailsBox = document.getElementById("details-container");
     detailsBox.innerHTML = `
@@ -100,10 +115,11 @@ const displayTreeDetails = (tree) =>{
     
     `;
     document.getElementById("my_modal_5").showModal();
-
+ 
 }
 
 const displayCardTree = (cards) => {
+    
 
     const cardContainer = document.getElementById("card-container");
     cardContainer.innerHTML = "";
@@ -134,6 +150,7 @@ const displayCardTree = (cards) => {
             addCart(addToCart);
         });
     }
+    manageSpinner(false);
 }
 const displayCard = (cards) => {
 
@@ -165,10 +182,11 @@ const displayCard = (cards) => {
             addCart(addToCart);
         });
     }
+    manageSpinner(false);
 }
 
 const displayCategories = (categories) => {
-
+   
     const levelContainer = document.getElementById("level-container");
     levelContainer.innerHTML = "";
     for (let i = 0; i < categories.length; i++) {
@@ -180,8 +198,8 @@ const displayCategories = (categories) => {
         `;
         levelContainer.append(btnDiv)
     }
+   
 }
 loadPlants();
 loadCategories();
 
-console.log(addToCart);

@@ -21,8 +21,184 @@
         rel="stylesheet">
 </head>
 <body>
-    
+    <header>
+        <nav class="bg-[#15803d] text-white">
+            <div class="navbar  shadow-sm">
+                <div class="navbar-start">
+                    <div class="dropdown">
+                        <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h8m-8 6h16" />
+                            </svg>
+                        </div>
+                        <ul tabindex="0"
+                            class="menu menu-sm dropdown-content bg-[#15803d] rounded-box z-1 mt-3 w-52 p-2 shadow">
+                            <li><a>About</a></li>
+                            <li>
+                                <a>Gallery</a>
 
+                            </li>
+                            <li><a>Plant a Tree</a></li>
+                        </ul>
+                    </div>
+                    <a class="btn btn-ghost text-xl"><i class="fa-brands fa-pagelines text-green-500"></i> Green
+                        Earth</a>
+                </div>
+                <div class="navbar-center hidden lg:flex">
+                    <ul class="menu menu-horizontal px-1">
+                        <li><a>About</a></li>
+                        <li>
+
+                            <summary>Gallery</summary>
+
+
+                        </li>
+                        <li><a>Plant a Tree</a></li>
+                    </ul>
+                </div>
+                <div class="navbar-end">
+                    <a class="btn rounded-full bg-[rgba(250,204,21,1)]">Plant a Tree</a>
+                </div>
+            </div>
+        </nav>
+
+        <section class="flex bg-[#cff0dc] justify-between items-center flex-col md:flex-row">
+            <div>
+                <img src="./assets/hero-leaf1.png" alt="">
+            </div>
+            <div>
+                <h1 class="font-bold text-center text-5xl mt-5">Plant a Tree, Grow a Future</h1>
+                <p class="py-6 text-center">Join our mission to plant 1 million trees and make the Earth greener for
+                    future <br>
+                    generations.</p>
+
+                <div class="py-6 flex justify-center items-center">
+                    <button class="btn rounded-full bg-[rgba(250,204,21,1)] ">Get Involved</button>
+                </div>
+            </div>
+            <div>
+                <img src="./assets/hero-leaf2.png" alt="">
+            </div>
+        </section>
+
+    </header>
+
+        <main class="bg-[#f0fdf4]">
+        <!-- added api section -->
+        <section class="p-[50px] mx-auto md:flex ">
+                 <div class="py-2  text-center md:text-left flex-1/5">
+                     <h2 class="font-semibold text-[28px]">Categories</h2>
+                     <button id="level-btn-0" onclick="loadPlants()" class="btn btn-soft btn-success text-black active tree-btn">All Trees</button>
+
+                    <div id="level-container" class="categories-parent py-2 flex flex-wrap md:flex-col md:flex-nowrap">
+                   
+
+                 </div>
+                 </div>
+                 <div class="flex-3/5">
+                     <!-- card-section -->
+                    <div id="card-container" class= "md:grid md:grid-cols-3 ">
+                    
+
+
+                 </div>
+                 </div>
+                 <div class="flex-1/5 bg-white  p-12 mt-[20px]  mx-[40px] max-h-[1200px]">
+                    <!-- card history  -->
+                     <h4 class="text-xl font-medium">Your Cart</h4>
+                    <div id="card-history" class="cart-parent">
+              
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <p class="text-xl">Total: </p>
+                        <p class="text-xl">0</p>
+                     </div>
+
+                 </div>
+        </section>
+
+        <section class="max-w-[1090px] mx-auto py-10 ">
+            <h2 class="text-center font-semibold text-[32px] my-5">About the Campaign</h2>
+
+            <div class="flex
+         justify-center items-center flex-col-reverse md:flex-row">
+                <div class="flex-1">
+                    <img src="./assets/about.png" alt="">
+                </div>
+                <div class="flex-1 text-[#1f2937] p-8">
+                    <p>Green Earth is a global tree plantation initiative dedicated to fighting climate change. Since
+                        our start, we’ve planted over 500,000 trees worldwide. By joining our campaign, you help restore
+                        forests, create habitats for wildlife, and combat global warming.</p>
+                    <ul class="list-disc space-y-3.5 pl-4">
+                        <li>Restoration of natural habitats</li>
+                        <li>Improvement of air quality</li>
+                        <li>Support for local communities</li>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+    <section class="bg-[#cff0dc] md:px-[135px] md:py-[100px]">
+        <h2 class="font-semibold text-[32px] text-center">Our Impact</h2>
+        <div class="flex justify-between items-center md:gap-12">
+            <div class="card-section  h-[156px] w-1/4 rounded-lg shadow bg-white p-[40px] text-center">
+                <h2 class="text-[32px] font-semibold text-[#15803d] text-center">500K+</h2>
+                <p>Trees Planted</p>
+            </div>
+            <div class="card-section  h-[156px] w-1/4 rounded-lg shadow bg-white p-[40px] text-center">
+                <h2 class="text-[32px] font-semibold text-[#15803d] text-center">120+</h2>
+                <p>Communities Involved</p>
+            </div>
+            <div class="card-section  h-[156px] w-1/4 rounded-lg shadow bg-white p-[40px] text-center">
+                <h2 class="text-[32px] font-semibold text-[#15803d] text-center">30+</h2>
+                <p>Countries Reached</p>
+            </div>
+        </div>
+
+    </section>
+
+    <footer>
+        <section class="bg-[#166534]">
+            <h2 class="text-center pt-[100px] pb-[20px] text-white font-semibold text-[32px]">Plant a Tree Today</h2>
+
+
+            <form class="flex flex-col max-w-[600px] mx-auto justify-center items-center py-[40px]" action="">
+                <div class="rounded-lg shadow-lg bg-green-700 py-[40px] px-[40px] w-full ">
+                    <input type="text" placeholder="Your Name" class="input mb-4 w-full" />
+
+                    <label class="input validator mb-2 w-full">
+                        <input type="email" placeholder="Your Email address" required class="w-full" />
+                    </label>
+
+                    <div class="validator-hint hidden text-white text-sm mb-4">
+                        Enter valid email address
+                    </div>
+
+                    <button class="btn rounded-full bg-[rgba(250,204,21,1)] mt-[15px] w-full py-3 font-semibold">
+                        Submit
+                    </button>
+                </div>
+            </form>
+
+
+        </section>
+        <section class="bg-[#14532D]">
+            <h4 class="text-white py-[15px] text-center">© 2025 Green Earth. All Rights Reserved.</h4>
+
+        </section>
+    </footer>
+   <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>
+  </div>
+</dialog>
 
 
     <script src="./script.js"></script>

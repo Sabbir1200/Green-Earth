@@ -6,7 +6,41 @@ const loadCategories = () => {
         .then(data => displayCategories(data.categories));
 }
 
+const crossLoad = (element) => {
+    const cardHistory = document.getElementById("card-history");
+    cardHistory.innerHTML = ""; 
 
+    element.forEach((card, index) => {
+        const div = document.createElement("div");
+        div.classList.add("rounded-lg", "bg-[rgba(240,253,244,1)]", "flex", "justify-between", "items-center", "p-[20px]");
+
+        div.innerHTML = `
+            <div>
+                <h2>${card.name}</h2>
+                <p>${card.price}*1</p>
+            </div>
+            <div>
+                <button class="remove-item"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        `;
+
+        const removeBtn = div.querySelector(".remove-item");
+        removeBtn.addEventListener("click", () => {
+            element.splice(index, 1);   
+            crossLoad(element);        
+        });
+
+        cardHistory.appendChild(div);
+    });
+};
+
+
+const addCart = (cards) => {
+  const lastItem = addToCart[addToCart.length - 1];
+  alert(lastItem.name + " has been added to the cart");
+
+ crossLoad(cards);
+};
 
 const loadPlants = () => {
     fetch("https://openapi.programming-hero.com/api/plants")
